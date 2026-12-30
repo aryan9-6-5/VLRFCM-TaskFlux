@@ -6,7 +6,7 @@ Major project, Batch 03, Department of CSE (AI and ML), Vardhaman College of Eng
 
 This repository holds the literature review, the refined problem framing, the review paper draft, the evaluation protocol, and a tested implementation of the planning layer for TaskFlux, an adaptation layer that lets a collaborative robot revise its assembly plan when the operator changes the product variant mid-task.
 
-**Status.** The planning layer is implemented and tested (207 tests) against a step-level simulator. Nothing has been run on a robot or on OpenVLA weights. See [docs/06](docs/06-implementation-and-results.md) for results and limits, and [docs/05](docs/05-novelty-and-formal-results.md) for the novelty search, which narrowed some of the claims below.
+**Status.** The planning layer is implemented and tested (275 tests) against a step-level simulator. Nothing has been run on a robot or on OpenVLA weights. See [docs/06](docs/06-implementation-and-results.md) for results and limits, and [docs/05](docs/05-novelty-and-formal-results.md) for the novelty search, which narrowed some of the claims below.
 
 ---
 
@@ -52,6 +52,8 @@ Ambiguity work resolves which object an instruction refers to while everyone sti
 | 4. Routing and gated merge | Gate logic implemented and checked on a toy only. The gate needs about 36 to 57 evaluation episodes to pass, more than the protocol budgets. |
 | 5. Evaluation protocol | Implemented as a simulator harness with all five metrics and four baselines, plus two additions: time to productive work, and a split of changes into truncation, undo, risky and irreversible. |
 | New: cost-coupled triage | Act, continue or ask, with regrets derived from the reconciler. 2.7 s mean regret against 4.2 s for a fixed threshold. |
+| New: subtasks with a merge gate | A change is planned on a copy and merged only if it is safe for every variant. 0 unsafe outcomes in 2,800 simulated changes, against 60% for editing in place. |
+| New: risk-aware compute | Gives full compute to risky steps. About 10% faster than full compute, but completes fewer changes under the assumed success model. Not a clear win yet. |
 | New: zero-regret hedged execution | Proven and tested. Never worse in either world; modest gain (a few seconds per confirmation). |
 
 ## Evaluation metrics
@@ -77,9 +79,10 @@ Four baselines: stock OpenVLA with the original instruction (the floor), stock O
 | [docs/04-evaluation-protocol.md](docs/04-evaluation-protocol.md) | Metrics, conditions, baselines, and sample size guidance |
 | [docs/05-novelty-and-formal-results.md](docs/05-novelty-and-formal-results.md) | Prior-art search, revised novelty claims, lemmas with proofs, more ideas |
 | [docs/06-implementation-and-results.md](docs/06-implementation-and-results.md) | Architecture, results, bugs the tests caught, threats to validity |
+| [docs/08-subtask-and-edge-study.md](docs/08-subtask-and-edge-study.md) | Changing a product mid-build under a small compute budget: results and what they do not show |
 | [docs/07-weekly-progress-report.md](docs/07-weekly-progress-report.md) | Short report for the weekly meeting |
 | [taskflux/](taskflux) | The implementation: process model, reconciler, hedging, triage, classifier, controller, simulator |
-| [tests/](tests) | 207 tests, including exhaustive optimality checks |
+| [tests/](tests) | 275 tests, including exhaustive optimality checks |
 | [experiments/](experiments) | Experiment runner and results (`experiments/results/results.md`) |
 | [paper/main.tex](paper/main.tex) | The same draft in IEEE conference LaTeX, with both tables typeset and an embedded bibliography |
 | `Architecture A3.png` | Six-stage proposed architecture |
@@ -90,7 +93,7 @@ The five source PDFs and the abstract video are excluded from version control. T
 ## Quick start
 
 ```bash
-python -m pytest tests -q                  # 207 tests
+python -m pytest tests -q                  # 275 tests
 python -m experiments.run_experiments      # regenerates experiments/results/
 python -m taskflux.demo                    # scripted operator dialogue
 ```
