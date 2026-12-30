@@ -1,0 +1,7 @@
+{
+  "trials": 400,
+  "seed": 0,
+  "out": "/home/claude/VLRFCM-TaskFlux/experiments/results/subtask_study",
+  "edge_csv": null,
+  "model_fraction": 0.5
+}
